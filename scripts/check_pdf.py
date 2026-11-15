@@ -51,6 +51,9 @@ with fitz.open(pdf) as doc:
     sheet.save(qa/"all-pages.png",optimize=True)
     edition=json.loads((ROOT/"pdf"/"edition.json").read_text(encoding="utf-8"))
     assert edition["sha256"]==hashlib.sha256(raw).hexdigest()
+    source_files=["guides.json","plan90.json","cases.json","sources.json","meta.json"]
+    current_source_sha=hashlib.sha256(b"".join((ROOT/"data"/name).read_bytes() for name in source_files)).hexdigest()
+    assert edition.get("source_sha256")==current_source_sha,"Stale PDF: source JSON changed; rebuild before deployment"
     site_pdf=ROOT/"docs"/"pdf"/pdf.name
     assert site_pdf.read_bytes()==raw
     report={"pages":doc.page_count,"chapter_count":len(guides),"bookmark_count":len(toc),

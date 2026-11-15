@@ -27,9 +27,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y fonts-noto-cjk
           python -m pip install weasyprint==68.0 pymupdf==1.26.7 Pillow==11.3.0
-      - name: Build current PDF from JSON sources and check all pages
+      - name: Verify and deploy the exact PDF committed to the repository
         run: |
-          python3 scripts/build_pdf.py
           python3 scripts/check_pdf.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

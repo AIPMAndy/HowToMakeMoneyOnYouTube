@@ -112,8 +112,10 @@ h2{font-size:20pt;margin:0 0 13px;} h3{font-size:11.5pt;margin:17px 0 5px;color:
     site_pdf=ROOT/"docs"/"pdf"/dest.name
     site_pdf.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(dest,site_pdf)
+    source_files=["guides.json","plan90.json","cases.json","sources.json","meta.json"]
+    source_sha=hashlib.sha256(b"".join((ROOT/"data"/name).read_bytes() for name in source_files)).hexdigest()
     with fitz.open(dest) as check:
-        version={"source_updated_at":meta["content_updated_at"],"pages":check.page_count,
+        version={"source_updated_at":meta["content_updated_at"],"source_sha256":source_sha,"pages":check.page_count,
                  "chapters":len(guides),"plan_days":len(days),"sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),
                  "generator":"scripts/build_pdf.py","qa":"scripts/check_pdf.py"}
     (ROOT/"pdf"/"edition.json").write_text(json.dumps(version,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

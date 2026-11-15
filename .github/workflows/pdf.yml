@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: pdf-publication
   cancel-in-progress: false
@@ -48,3 +49,13 @@ jobs:
           else
             echo "PDF already matches the stored edition"
           fi
+      - name: Dispatch Pages against the newly committed PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --show-error --silent --retry 3 -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/AIPMAndy/HowToMakeMoneyOnYouTube/actions/workflows/pages.yml/dispatches \
+            -d '{"ref":"main"}'
