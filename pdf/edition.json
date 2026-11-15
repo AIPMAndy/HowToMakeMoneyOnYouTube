@@ -1,0 +1,9 @@
+{
+  "source_updated_at": "2026-11-05",
+  "pages": 51,
+  "chapters": 36,
+  "plan_days": 90,
+  "sha256": "79b59545ce3e5d89a620a413c5f8b26726472d0de8987f662116e4f9ad96ea05",
+  "generator": "scripts/build_pdf.py",
+  "qa": "scripts/check_pdf.py"
+}
