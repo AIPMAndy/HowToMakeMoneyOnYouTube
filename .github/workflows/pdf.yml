@@ -1,0 +1,50 @@
+name: Publish source-driven YouTube guide PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/build_pdf.py'
+      - 'scripts/check_pdf.py'
+      - '.github/workflows/pdf.yml'
+      - 'README.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pdf-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'AIPMAndy/HowToMakeMoneyOnYouTube'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CJK fonts and deterministic publishing dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python -m pip install weasyprint==68.0 pymupdf==1.26.7 Pillow==11.3.0
+      - name: Build PDF from reviewed JSON and render every page
+        run: |
+          python3 scripts/build_pdf.py
+          python3 scripts/check_pdf.py
+      - name: Store QA reports and full-page contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-pdf-full-page-qa
+          path: artifacts/pdf-qa/
+          if-no-files-found: warn
+      - name: Commit actual PDF and edition hash only if changed
+        run: |
+          git add pdf/youtube-faceless-guide.pdf pdf/edition.json docs/pdf/youtube-faceless-guide.pdf
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "docs(pdf): publish verified source-driven YouTube playbook [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "PDF already matches the stored edition"
+          fi

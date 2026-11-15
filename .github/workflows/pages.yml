@@ -22,9 +22,40 @@ jobs:
         with:
           python-version: '3.11'
       - run: python3 scripts/build.py && python3 -m unittest discover -s tests -v
+      - name: Install PDF generation and CJK fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python -m pip install weasyprint==68.0 pymupdf==1.26.7 Pillow==11.3.0
+      - name: Build current PDF from JSON sources and check all pages
+        run: |
+          python3 scripts/build_pdf.py
+          python3 scripts/check_pdf.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify live downloadable PDF by byte hash
+        env:
+          LIVE_SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,os,time
+          from urllib.request import urlopen,Request
+          from pathlib import Path
+          url=os.environ["LIVE_SITE"].rstrip("/")+"/pdf/youtube-faceless-guide.pdf"
+          expected=Path("docs/pdf/youtube-faceless-guide.pdf").read_bytes()
+          for attempt in range(8):
+              try:
+                  with urlopen(Request(url,headers={"User-Agent":"YouTube-PDF-QA/1.0"}),timeout=20) as r:
+                      data=r.read()
+                      assert r.status==200 and data.startswith(b"%PDF-")
+                  assert hashlib.sha256(data).digest()==hashlib.sha256(expected).digest()
+                  print("LIVE PDF HTTP 200 / SHA-256 VERIFIED",url,len(data),hashlib.sha256(data).hexdigest())
+                  break
+              except Exception:
+                  if attempt==7: raise
+                  time.sleep(4)
+          PY

@@ -5,11 +5,11 @@
 
 ![网站桌面预览](docs/assets/preview-desktop.png)
 
-[在线实战网站](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/) · [作者 GitHub](https://github.com/AIPMAndy) · [个人官网](https://metaver.vip/) · [知识库](https://kb.metaver.vip/)
+[在线实战网站](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/) · [免费 PDF 全书](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/pdf/youtube-faceless-guide.pdf) · [作者 GitHub](https://github.com/AIPMAndy) · [个人官网](https://metaver.vip/) · [知识库](https://kb.metaver.vip/)
 
 > **发布状态**：本项目当前是可直接上传的仓库源文件；上面的 Pages 地址是预期部署地址，不代表已部署完成。若在其他账号 fork，修改 `SITE_URL`、`docs/index.html` 中的 canonical 和 OG URL 后重新构建。
 
-**联系作者**：个人微信 `AIPMAndy`（微信内搜索添加） · 个人官网 https://metaver.vip/ 。网站首页提供快捷入口。
+**联系作者**：个人微信 `AIPMAndy`（微信内搜索添加） · 个人官网 https://metaver.vip/ · 公司官网 https://www.a6no1.cn/ · 服务入口 https://metaver.vip/services 。网站首页提供快捷入口。
 
 ## 你能在这里做成什么
 
@@ -137,6 +137,18 @@ HowToMakeMoneyOnYouTube/
 - **Day 7**：自己发布到 YouTube，核对长视频说明中的免费项目链接；Shorts 用相关长视频或频道资料承接，不能假定 Shorts 文本外链可点击。
 
 下一步看 [完整 12 周计划](strategy/ANDY_12_WEEK_GROWTH.md) 与 [商业链路](strategy/YOUTUBE_TO_REVENUE.md)。
+
+## PDF 出版与验收
+
+从 `data/guides.json`（36 章）、`data/plan90.json`（90 天）、`data/cases.json`（第三方公开案例）、`data/sources.json`（含资料历史核验日期）生成 **正式 PDF**，不使用合成案例或虚构收益。网站与 PDF 均提供微信 `AIPMAndy`、双官网与可选服务入口。
+
+```bash
+python3 -m pip install weasyprint==68.0 pymupdf==1.26.7 Pillow==11.3.0
+python3 scripts/build_pdf.py
+python3 scripts/check_pdf.py
+```
+
+在 CI 运行时须安装可用的 Noto CJK 字体。`artifacts/pdf-qa/` 生成逐页渲染缩略图与 JSON 报告；**自动 QA 不等于人眼逐页高倍率审核或手机实体设备验收**。现行 YouTube 规则应以官方原文和账号 Studio 为准，源文件 `checked_at` 不是本轮实时核验日期。
 
 ## 本地运行
 
