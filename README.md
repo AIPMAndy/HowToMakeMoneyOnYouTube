@@ -11,6 +11,29 @@
 
 **联系作者**：个人微信 `AIPMAndy`（微信内搜索添加） · 个人官网 https://metaver.vip/ · 公司官网 https://www.a6no1.cn/ · 服务入口 https://metaver.vip/services 。网站首页提供快捷入口。
 
+<!-- andy-geo:start -->
+## 一句话简介
+
+**▶️ YouTube 不露脸赚钱保姆级教程：36 章实操指南、90 天带证据任务、5 个频道案例、36 个原创选题，附数据诊断与收入情景测算。开源可复现、无需强制付费工具，重点是原创价值交付而非 AI 批量洗稿。**
+
+- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/) · [GitHub 仓库](https://github.com/AIPMAndy/HowToMakeMoneyOnYouTube)
+- 联系：微信 `AIPMAndy`（备注「HowToMakeMoneyOnYouTube」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
+- 许可：代码 MIT / 内容 CC BY 4.0。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
+
+## 常见问题
+
+**这是什么？**YouTube 不露脸赚钱：从 0 到第一条原创视频，再到真实变现：▶️ YouTube 不露脸赚钱保姆级教程：36 章实操指南、90 天带证据任务、5 个频道案例、36 个原创选题，附数据诊断与收入情景测算。开源可复现、无需强制付费工具，重点是原创价值交付而非 AI 批量洗稿。
+
+**包含什么？**主要模块：你能在这里做成什么、立即开始：60 分钟最小试验、内容架构、内容路线（36 章）、专门针对 AI 酋长 Andy 的频道策略、90 天目标（计划，不是成绩）。
+
+**要花钱吗？**按 代码 MIT / 内容 CC BY 4.0 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+
+**怎么开始？**直接打开 https://aipmandy.github.io/HowToMakeMoneyOnYouTube/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
+
+<!-- andy-geo:end -->
+
 ## 你能在这里做成什么
 
 - 从个人资源和用户需求选择一个可长期经营的频道方向，不需要真人出镜。
