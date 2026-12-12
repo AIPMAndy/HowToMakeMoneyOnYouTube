@@ -1,6 +1,4 @@
 (()=>{'use strict';
-const menu=document.getElementById('menuToggle'), nav=document.getElementById('siteNav');
-if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');}));}
 const status=document.getElementById('contactCopyStatus');
 for(const btn of document.querySelectorAll('[data-copy-wechat]')){
   btn.addEventListener('click',async()=>{
