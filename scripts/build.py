@@ -57,7 +57,23 @@ def build():
     x.append('</urlset>')
     (SITE/'sitemap.xml').write_text('\n'.join(x)+'\n',encoding='utf-8')
     (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n',encoding='utf-8')
-    (SITE/'llms.txt').write_text(f'# HowToMakeMoneyOnYouTube\n\nFree Chinese faceless YouTube tutorial by AI 酋长 Andy.\nHome: {SITE_URL}\nSource: https://github.com/AIPMAndy/HowToMakeMoneyOnYouTube\nPersonal website: https://metaver.vip/\nPersonal WeChat: AIPMAndy\n\nGuides:\n'+'\n'.join(f'- {g["title"]}: {link(g["id"])}' for g in guides)+'\n\nAll revenue claims require primary sources; no guaranteed earnings.\n',encoding='utf-8')
+    index = [
+        '# YouTube 不露脸创作手册',
+        '',
+        '> 从选题、核实资料到录屏、剪辑和复盘，按章节练习制作原创视频。收入测算只演示不同条件下的结果，不承诺收益。',
+        '',
+        '## 实操资源',
+        '',
+        f'- [手册首页]({SITE_URL}): 分镜练习、选题评分和 90 天计划。',
+        f'- [离线版 PDF]({SITE_URL}pdf/youtube-faceless-guide.pdf): 下载后可按目录阅读。',
+        '- [项目源码](https://github.com/AIPMAndy/HowToMakeMoneyOnYouTube): 教程数据与生成脚本。',
+        '- [作者主页](https://metaver.vip/): AI 酋长 Andy。',
+        '',
+        '## 分章教程',
+        '',
+    ]
+    index.extend(f'- [{g["title"]}]({link(g["id"])})' for g in guides)
+    (SITE/'llms.txt').write_text('\n'.join(index) + '\n', encoding='utf-8')
     print(f'Generated {len(guides)} searchable guides, {len(plan)} plan days, {len(urls)} URLs')
 
 if __name__=='__main__': build()
