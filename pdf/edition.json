@@ -4,7 +4,7 @@
   "pages": 51,
   "chapters": 36,
   "plan_days": 90,
-  "sha256": "c4eb274ee6702d24d18205096be8c86895155d40530604569749a468d14b6986",
+  "sha256": "24307f737a7cdee120c09a348d0e24dff09cc962bbd7034ecd8523d143bc4ac3",
   "generator": "scripts/build_pdf.py",
   "qa": "scripts/check_pdf.py"
 }
