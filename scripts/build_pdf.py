@@ -38,7 +38,7 @@ def main():
         '<p class="deck">36 章可执行教程 · 90 天原始任务清单 · 可追溯资料和案例边界</p>'
         '<p class="lead">从问题、脚本和原创素材，到发布、复盘与服务转化。'
         '所有收入数字都必须以真实台账证明；本指南不承诺涨粉或赚钱。</p>'
-        '<div class="cover-contact"><strong>AI 酋长 Andy</strong><br>'
+        '<div class="cover-contact"><strong>AI酋长Andy</strong><br>'
         '个人微信：AIPMAndy<br>'
         +link("https://metaver.vip/","metaver.vip · 个人官网")+'<br>'
         +link("https://www.a6no1.cn/","a6no1.cn · 星觉科技")+'<br>'
@@ -85,7 +85,7 @@ def main():
       +link("https://www.a6no1.cn/","公司官网")+' · '+link("https://metaver.vip/services","咨询/陪跑")+'</p>'
       +'<p>'+link("https://github.com/AIPMAndy/HowToMakeMoneyOnYouTube","查看开源项目与最新版本")+'</p></section>')
     style=r"""
-@page {size:A4; margin:17mm 17mm 20mm; @bottom-left {content:"AI 酋长 Andy  /  AIPMAndy";color:#798188;font-size:8pt;} @bottom-right {content:counter(page);color:#798188;font-size:8pt;}}
+@page {size:A4; margin:17mm 17mm 20mm; @bottom-left {content:"AI酋长Andy  /  AIPMAndy";color:#798188;font-size:8pt;} @bottom-right {content:counter(page);color:#798188;font-size:8pt;}}
 * {box-sizing:border-box;}
 html {font-family:"Noto Sans CJK SC","Noto Sans CJK",sans-serif;font-size:10pt;color:#19212b;line-height:1.7;}
 body {margin:0;} a {color:#14518b;text-decoration:none;} p {margin:7px 0 10px;}
@@ -105,7 +105,7 @@ h2{font-size:20pt;margin:0 0 13px;} h3{font-size:11.5pt;margin:17px 0 5px;color:
 .day p,.source-item{font-size:9pt;} .case p{font-size:9.5pt;}
 .source-item a{overflow-wrap:anywhere;} small{color:#71808b;} .outro{padding-top:45mm;}
 """
-    doc='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>YouTube 不露脸赚钱保姆级攻略 · AI 酋长 Andy</title></head><body>'+''.join(fragments)+'</body></html>'
+    doc='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>YouTube 不露脸赚钱保姆级攻略 · AI酋长Andy</title></head><body>'+''.join(fragments)+'</body></html>'
     dest=ROOT/"pdf"/"youtube-faceless-guide.pdf"
     dest.parent.mkdir(parents=True,exist_ok=True)
     HTML(string=doc,base_url=str(ROOT)).write_pdf(dest,stylesheets=[CSS(string=style)])

@@ -52,7 +52,7 @@
 - [第一笔真实收入：先拿到可归因的订单 · YouTube 不露脸赚钱教程](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/guides/33-first-sale/)
 - [对抗式审核：红队逐帧找错误，蓝队复修 · YouTube 不露脸赚钱教程](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/guides/34-adversarial/)
 - [第 90 天要做的决策：扩大、重定位还是停止 · YouTube 不露脸赚钱教程](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/guides/35-weekly-decision/)
-- [YouTube 不露脸赚钱保姆级教程 | AI 酋长 Andy](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/)
+- [YouTube 不露脸赚钱保姆级教程 | AI酋长Andy](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/)
 
 ## 内容目录
 
@@ -60,7 +60,7 @@
 - 立即开始：60 分钟最小试验
 - 内容架构
 - 内容路线（36 章）
-- 专门针对 AI 酋长 Andy 的频道策略
+- 专门针对 AI酋长Andy 的频道策略
 - 90 天目标（计划，不是成绩）
 - YouTube 规则（核对时间：2026-11-05）
 - 真实案例（不要编造 RPM）

@@ -104,7 +104,7 @@ HowToMakeMoneyOnYouTube/
 | 免费 AI 工具 | “不用额外买会员，这事免费能做” | FreePhoto / FreeCover / FreeRedact 实测 | GitHub 免费工具 |
 | AI 求职与副业 | “简历别先交给 AI 瞎改” | 可公开的脱敏方法与原始演示 | 咨询 / 陪跑：微信 AIPMAndy 沟通 |
 | 企业 AI 实战 | “一个企业 AI 项目为什么卡在知识交付？” | 可公开的 DNASkill、公开项目演示 | 企业合作 |
-| AI 创作者 | “开源工具怎样换来真实的用户信任？” | HowToBeAnAICreator 及自身运营经验 | 400 元/年 AI 醒觉社、其他服务 |
+| AI 创作者 | “开源工具怎样换来真实的用户信任？” | HowToBeAnAICreator 及自身运营经验 | AI 醒觉社社群及其他服务（微信 AIPMAndy 沟通） |
 
 **已有平台反馈不是 YouTube 实测数据。** Threads 上验证过的“冷知识”是选题假设来源；是否能在 YouTube 获得有效观看和线索，需要独立验证。
 

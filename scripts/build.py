@@ -32,15 +32,15 @@ def guide_html(g):
 <title>{safe(g['title'])} · YouTube 不露脸赚钱教程</title>
 <meta name="description" content="{safe(g['overview'][:140])}">
 <link rel="canonical" href="{safe(link(g['id']))}"><link rel="stylesheet" href="{path}"><link rel="stylesheet" href="../../assets/youtube-theme.css">
-<meta property="og:type" content="article"><meta property="og:title" content="{safe(g['title'])}"><meta property="og:description" content="{safe(g['overview'][:140])}">
+<meta property="og:type" content="article"><meta property="og:title" content="{safe(g['title'])}"><meta property="og:description" content="{safe(g['overview'][:140])}"><meta property="og:image" content="{SITE_URL}assets/practice-card.png">
 <script type="application/ld+json">{jsonld}</script></head><body class="article-body">
-<header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">▶</span><strong>AI 酋长 Andy</strong><span class="brand-dot">/</span> YouTube 开源教程</a><a class="back" href="../../index.html#guides">返回全部指南 ↗</a></header>
+<header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">▶</span><strong>AI酋长Andy</strong><span class="brand-dot">/</span> YouTube 开源教程</a><a class="back" href="../../index.html#guides">返回全部指南 ↗</a></header>
 <main class="article-shell"><p class="eyebrow">{safe(g['stage'])} · GUIDE {g['index']+1:02d}</p><h1>{safe(g['title'])}</h1><p class="article-lead">{safe(g['overview'])}</p>
 <section class="article-panel"><h2>跟着做：逐步完成</h2><ol class="article-checks">{steps}</ol><p class="hint">这些勾选仅在当前页面有效；完整进度请在主页勾选并导出备份。</p></section>
 {example}
 <section class="article-panel"><h2>本章交付物</h2><p>{safe(g['deliverable'])}</p><h2>关键判断</h2><p>{safe(g['insight'])}</p></section>
 <section class="article-panel"><h2>下一步</h2><p>回到主站打开 90 天任务表，完成本章后记录证据，而不是只做阅读打卡。</p><a class="button-primary" href="../../index.html#plan">继续执行 90 天计划 ↗</a></section>
-<section class="article-panel article-contact"><h2>联系 AI 酋长 Andy</h2><p>个人微信：<strong>AIPMAndy</strong>（在微信搜索添加，备注「YouTube 教程」）</p><p>个人官网：<a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">metaver.vip ↗</a></p></section><footer class="article-foot">免费开源 · AI 酋长 Andy · <a href="https://github.com/AIPMAndy">GitHub</a> · <a href="https://metaver.vip/">个人官网</a> · 个人微信 AIPMAndy</footer></main></body></html>'''
+<section class="article-panel article-contact"><h2>联系 AI酋长Andy</h2><p>个人微信：<strong>AIPMAndy</strong>（在微信搜索添加，备注「YouTube 教程」）</p><p>个人官网：<a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">metaver.vip ↗</a></p></section><footer class="article-foot">免费开源 · AI酋长Andy · <a href="https://github.com/AIPMAndy">GitHub</a> · <a href="https://www.a6no1.cn/">公司官网</a> · <a href="https://metaver.vip/">个人官网</a> · 个人微信 AIPMAndy</footer></main></body></html>'''
 
 def build():
     guides=load('guides.json'); cases=load('cases.json'); ideas=load('ideas.json'); plan=load('plan90.json'); sources=load('sources.json')
@@ -67,7 +67,7 @@ def build():
         f'- [手册首页]({SITE_URL}): 分镜练习、选题评分和 90 天计划。',
         f'- [离线版 PDF]({SITE_URL}pdf/youtube-faceless-guide.pdf): 下载后可按目录阅读。',
         '- [项目源码](https://github.com/AIPMAndy/HowToMakeMoneyOnYouTube): 教程数据与生成脚本。',
-        '- [作者主页](https://metaver.vip/): AI 酋长 Andy。',
+        '- [作者主页](https://metaver.vip/): AI酋长Andy。',
         '',
         '## 分章教程',
         '',

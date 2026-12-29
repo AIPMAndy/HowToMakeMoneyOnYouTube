@@ -7,7 +7,7 @@
 - [手册首页](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/): 分镜练习、选题评分和 90 天计划。
 - [离线版 PDF](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/pdf/youtube-faceless-guide.pdf): 下载后可按目录阅读。
 - [项目源码](https://github.com/AIPMAndy/HowToMakeMoneyOnYouTube): 教程数据与生成脚本。
-- [作者主页](https://metaver.vip/): AI 酋长 Andy。
+- [作者主页](https://metaver.vip/): AI酋长Andy。
 
 ## 分章教程
 

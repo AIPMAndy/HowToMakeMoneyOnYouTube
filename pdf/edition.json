@@ -1,10 +1,10 @@
 {
   "source_updated_at": "2026-11-05",
-  "source_sha256": "85ce1acf1057223c94987bf5c4a6c64fa27daeb14347065536a2e814ba388a7e",
+  "source_sha256": "397db2fa7c78e876ca3c4359e619db22ad6fcf54e31fa0009944a15fd6a7d5ce",
   "pages": 51,
   "chapters": 36,
   "plan_days": 90,
-  "sha256": "d74f6cb3e5523449f92a6884d29c1e79d20bd484de631abdc7542811587854e3",
+  "sha256": "9bcafa933d8cc41c5dd36c309a03973a0f8eedecc5653d7c0d6924c5229e3734",
   "generator": "scripts/build_pdf.py",
   "qa": "scripts/check_pdf.py"
 }
