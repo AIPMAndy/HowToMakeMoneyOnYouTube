@@ -7,9 +7,17 @@
 
 [在线实战网站](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/) · [免费 PDF 全书](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/pdf/youtube-faceless-guide.pdf) · [作者 GitHub](https://github.com/AIPMAndy) · [个人官网](https://metaver.vip/) · [知识库](https://kb.metaver.vip/)
 
-> **发布状态**：本项目当前是可直接上传的仓库源文件；上面的 Pages 地址是预期部署地址，不代表已部署完成。若在其他账号 fork，修改 `SITE_URL`、`docs/index.html` 中的 canonical 和 OG URL 后重新构建。
+> **发布状态**：2026-12-29 已核对原站公开首页和章节。新增示例的上线状态需以网页实际内容为准。若在其他账号 fork，修改 `SITE_URL`、`docs/index.html` 中的 canonical 和 OG URL 后重新构建。
 
 **联系作者**：个人微信 `AIPMAndy`（微信内搜索添加） · 个人官网 https://metaver.vip/ · 公司官网 https://www.a6no1.cn/ · 服务入口 https://metaver.vip/services 。网站首页提供快捷入口。
+
+## 一次可核对的练习
+
+**YouTube 选题拿到 89 分，就能证明有人愿意付钱吗？** 不能。89 分是手册中五项主观评分的加权结果，只用于安排试拍顺序。观众问题要有出处，付费要另查订单和实际到账。
+
+[按步骤核对](docs/practice-example.md) · [读取输入和预期结果](docs/practice-example.json) · [网页练习](https://aipmandy.github.io/HowToMakeMoneyOnYouTube/#score)
+
+教学演示。未核验真实用户需求、订单或回款。
 
 <!-- andy-geo:start -->
 ## 一句话简介
@@ -130,13 +138,15 @@ HowToMakeMoneyOnYouTube/
 
 国家地区资格、账户状态、有效观看定义与最终审核以 **YouTube Studio → Earn** 为准。上面区分了现行与未来生效日期。
 
-## 真实案例（不要编造 RPM）
+## 四个公开频道与一项待验证计划
 
 - [MagnatesMedia](https://www.youtube.com/@MagnatesMedia)：商业故事纪录片；创始人在[自有官网](https://magnatesmedia.com/)披露规模与收入，为**自述数据、未经独立审计**。
 - [PolyMatter](https://polymatter.yt/)：由原创动画、图表与解说构成的知识视频；官网公开描述了封面设计与 Nebula 分发方式。
 - [Wendover Productions](https://www.wendoverproductions.com/)：将经济、交通和地理问题做成解释性视频。
 - [How Money Works](https://www.youtube.com/watch?v=4X2droxtGbQ)：公开视频描述可核对赞助、商城与 newsletter 等多元入口。
 - **Andy 计划实验**：公开 GitHub 项目真实存在，但尚无本教程新 YouTube 频道的收入/观看实测，不把计划称为成功案例。
+
+[选题输入表](templates/TOPICS_EXAMPLE.csv) 中的 89 分只说明试拍排序。另见[独立演示数据](examples/DEMO_ANALYTICS_INPUT.csv)与[演示报告](examples/DEMO_ANALYTICS_REPORT.md)。真实到账需另行对照[空白台账](templates/REVENUE_LEDGER.csv)和凭据。
 
 详细来源日期与证据边界见 `data/cases.json`、`data/sources.json`、`cases/CASEBOOK.md`。
 

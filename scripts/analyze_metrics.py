@@ -49,10 +49,15 @@ def read_rows(path):
 def fmt(x, suffix='', digits=1): return '缺失' if x is None else f'{x:,.{digits}f}{suffix}'
 
 
+def teaching_row(row):
+    # Only the bundled demonstration IDs carry this explicit marker.
+    return row['video_id'].endswith('-DO-NOT-CLAIM-REAL')
+
+
 def diagnose(row, cohort):
     issues = []
     impr, ctr = row['impressions'], row['ctr_pct']
-    same = [x for x in cohort if x['format'] == row['format']
+    same = [x for x in cohort if teaching_row(x) == teaching_row(row) and x['format'] == row['format']
             and x['traffic_source'] == row['traffic_source']
             and x['time_window'] == row['time_window'] and x['video_id'] != row['video_id']]
     if row['format'] == 'long':
@@ -82,20 +87,29 @@ def diagnose(row, cohort):
 
 
 def report(rows):
-    out=['# YouTube 视频数据诊断（按实际录入数据）','',
+    examples = sum(teaching_row(r) for r in rows)
+    title = '教学模拟，未发生真实交易' if rows and examples == len(rows) else '手动录入，未经对账'
+    out=[f'# YouTube 视频数据诊断（{title}）','',
+         f'> 标记为演示的记录共 {examples} 条，单独比较。其余记录也需核对来源。点击、咨询或订单都不能直接证明到账。','',
          '> 本工具只做数据整理和启发式排查，不直接抓取 Studio、不判断“平台限流”，不预测推荐算法。',
          '> 同一 CSV 行 = 同一时间窗口内的一条视频；跨日期/格式不可随意排名。',
          f'视频数：**{len(rows)}**；长视频 {sum(x["format"]=="long" for x in rows)} 条；Shorts {sum(x["format"]=="short" for x in rows)} 条。','']
     for r in rows:
-        out.extend([f'## {r["video_id"]} ({r["format"]}, 来源：{r["traffic_source"]}, 窗口：{r["time_window"]})',
+        kind = '演示' if teaching_row(r) else '录入待核'
+        out.extend([f'## [{kind}] {r["video_id"]} ({r["format"]}, 来源：{r["traffic_source"]}, 窗口：{r["time_window"]})',
                     f'- 观看：{fmt(r["views"],digits=0)}；展示：{fmt(r["impressions"],digits=0)}；CTR：{fmt(r["ctr_pct"],"%",2)}',
                     f'- 平均观看秒数：{fmt(r["avg_view_duration_sec"],digits=0)}；前 30 秒留存：{fmt(r["retention_30s_pct"],"%",1)}',
                     f'- 资源点击：{fmt(r["resource_clicks"],digits=0)}；有效咨询：{fmt(r["qualified_leads"],digits=0)}；订单：{fmt(r["paid_orders"],digits=0)}',
-                    f'- 净收款（用户录入）：{fmt(r["net_revenue_cny"],digits=2)} 元；制作工时：{fmt(r["production_hours"],digits=1)}',
+                    f'- 净收款（{kind}）：{fmt(r["net_revenue_cny"],digits=2)} 元；制作工时：{fmt(r["production_hours"],digits=1)}',
                     '- 下一步观察：' ])
         out.extend('  - '+s for s in diagnose(r,rows));out.append('')
-    paid=[r['net_revenue_cny'] for r in rows if r['net_revenue_cny'] is not None]
-    out.extend(['## 完整性',f'- 实际填写净收款：{len(paid)}/{len(rows)} 条；空白不等于零。',
+    out.append('## 完整性')
+    for demo, label in ((True, '演示'), (False, '录入待核')):
+        group = [r for r in rows if teaching_row(r) == demo]
+        if group:
+            count = sum(r['net_revenue_cny'] is not None for r in group)
+            out.append(f'- {label}组已填净收款字段 {count}/{len(group)} 条。空白不等于零。')
+    out.extend([
                 '- 强烈建议在 `templates/EXPERIMENT_LOG.md` 写明下一轮只改变的一个因素。',''])
     return '\n'.join(out)
 

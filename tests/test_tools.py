@@ -52,6 +52,18 @@ class ToolTests(unittest.TestCase):
         result=analysis.diagnose(item,[item])
         self.assertTrue(any('Shorts' in i for i in result))
 
+    def test_example_provenance_is_preserved(self):
+        demo = analysis.read_rows(ROOT/'examples/DEMO_ANALYTICS_INPUT.csv')
+        report = analysis.report(demo)
+        self.assertIn('教学模拟，未发生真实交易', report)
+        self.assertIn('净收款（演示）', report)
+        row = dict(demo[0], video_id='upload', net_revenue_cny=None, ctr_pct=0.01)
+        report = analysis.report(demo+[row])
+        self.assertIn('录入待核组已填净收款字段 0/1', report)
+        self.assertIn('演示组已填净收款字段 2/2', report)
+        sample = [dict(demo[0], video_id=f'DEMO-{i}-DO-NOT-CLAIM-REAL') for i in range(4)]
+        self.assertTrue(any('样本不足' in s for s in analysis.diagnose(row, sample+[row])))
+
     def test_comparable_group_respects_time_window(self):
         rows=analysis.read_rows(self.mkcsv([self.valid(),self.valid(video_id='two',time_window='first30d')]))
         self.assertTrue(any('样本不足' in s for s in analysis.diagnose(rows[0],rows)))
